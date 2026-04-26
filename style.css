@@ -1,0 +1,302 @@
+/* ============================================================
+   RESET & GLOBALS
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --accent:        #6c63ff;
+  --accent-dark:   #574fd6;
+  --accent-light:  #ede9ff;
+  --text-primary:  #1e1e2e;
+  --text-muted:    #6b7280;
+  --border:        #e5e7eb;
+  --surface:       #ffffff;
+  --error:         #ef4444;
+  --error-bg:      #fef2f2;
+  --radius:        12px;
+  --radius-sm:     8px;
+  --shadow:        0 8px 40px rgba(108, 99, 255, 0.15),
+                   0 2px 8px  rgba(0, 0, 0, 0.06);
+  --transition:    0.2s ease;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--text-primary);
+}
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 520px;
+}
+
+.card {
+  background: var(--surface);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.card-header {
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.header-icon {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.card-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   FORM GROUPS
+   ============================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   INPUTS & SELECTS — shared base
+   ============================================================ */
+input[type="number"],
+select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--surface);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+/* Remove browser number input spin arrows */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Custom select arrow */
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+/* Invalid state */
+input.invalid {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+input.invalid:focus {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* ============================================================
+   ERROR MESSAGE
+   ============================================================ */
+.error-msg {
+  display: none;
+  font-size: 0.8rem;
+  color: var(--error);
+  font-weight: 500;
+  padding-left: 2px;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+/* ============================================================
+   UNITS ROW (From | Swap | To)
+   ============================================================ */
+.units-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 10px;
+}
+
+.unit-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ============================================================
+   SWAP BUTTON
+   ============================================================ */
+.swap-col {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 1px;          /* optical alignment with selects */
+}
+
+.swap-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 1.25rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition),
+              color var(--transition),
+              transform var(--transition);
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.swap-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: rotate(180deg);
+}
+
+.swap-btn:active {
+  transform: rotate(180deg) scale(0.92);
+}
+
+/* ============================================================
+   RESULT BOX
+   ============================================================ */
+.result-box {
+  background: linear-gradient(135deg, var(--accent) 0%, #764ba2 100%);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  text-align: center;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.result-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.result-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+/* ============================================================
+   CATEGORY SELECT — slightly taller for prominence
+   ============================================================ */
+#category {
+  padding: 13px 36px 13px 14px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   RESPONSIVE — mobile (<480px)
+   ============================================================ */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px 20px;
+  }
+
+  .card-header h1 {
+    font-size: 1.5rem;
+  }
+
+  /* Stack units row vertically */
+  .units-row {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 14px;
+  }
+
+  .swap-col {
+    justify-content: center;
+    padding-bottom: 0;
+  }
+
+  .swap-btn {
+    transform: rotate(90deg);
+  }
+
+  .swap-btn:hover {
+    transform: rotate(270deg);
+  }
+
+  .swap-btn:active {
+    transform: rotate(270deg) scale(0.92);
+  }
+
+  .result-value {
+    font-size: 1.35rem;
+  }
+}
